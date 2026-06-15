@@ -1,0 +1,59 @@
+With the EwERunProcess you can run Ecopath with Ecosim on EDITO
+
+You will need to have an account on [EDITO Datalab](https://datalab.dive.edito.eu/)
+
+## Run the EwEProcess with a client
+You can run a Process on EDITO with any Web API client, like postman.
+
+The Process API is currently deployed to: `POST https://api.dive.edito.eu/processes/processes/process-playground-ewe-run-process-1.0.7/execution`
+
+The version-piece (`1.0.7`) can change if a new version is installed.
+
+### Authentication
+The Process API has OAuth-2 authentication.
+You need to configure:
+* Grant type: `Password credentials`
+* Access token url: `https://auth.dive.edito.eu/auth/realms/datalab/protocol/openid-connect/token`
+* Client Id: `onyxia`
+* Username: `the username you use to log into the EDITO Datalab`
+* Password: `the password you use to log into the EDITO Datalab`
+* Scope: `openid`
+* Client Authentication: `Send as Basic Auth header`
+
+When you have configured this, you can retrieve an Access Token and use it as a header:
+* key: `Authorization`
+* value:  `Bearer {{access_token}}`
+
+### Body of the Web API POST call
+The body that should be posted 
+
+
+
+## Copy de S3 files to local 
+The output files are stored in an S3 bucket on `minio.dive.edito.eu`.
+
+
+To copy the files from S3 to you local machine you have to install a client. You can use any S3 client that supports the S3 protocol.
+Important is that the client can use temporary creadentials (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_SESSION_TOKEN) and that it can use a custom endpoint (AWS_S3_ENDPOINT).
+
+For example the MinIO CLI client: https://www.min.io/download/aistor-client
+
+Download the file "mc.exe" and put it in a folder that is in your PATH. Like C:\Program Files\MinIO\mc.exe
+
+### Set environment variables
+Go to https://datalab.dive.edito.eu/account/storage and select the "MC Client" in the dropdown at the bottom.
+Copy the export statement and modify it so it looks like this:
+`set MC_HOST_s3=https://9FMY3P1O3OBHMWJJYIKT:2sudlwiruYGrqJm+fGpAxE+lOI4q etc. etc.`
+
+Now the client is configured to use the correct endpoint and temporary credentials.
+
+### Use the MinIO client to copy files from S3 to local
+List the contents of the S3 bucket to verify that it works:
+```bash 
+mc ls s3/<bucket>/ewerunprocess/<INPUT_DIRECTORY>/
+```
+
+Then you can use the following command to copy the files from S3 to your local machine:
+```bash
+mc cp --recursive s3/<bucket>/ewerunprocess/<INPUT_DIRECTORY>/ <local_directory>
+```
