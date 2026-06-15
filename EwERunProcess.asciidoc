@@ -131,9 +131,10 @@ You can find them in https://datalab.dive.edito.eu/account in the "Connect to St
 
 ## See the result in the EDITO Datalab
 After you have called the Process API, you can see the process running in https://datalab.dive.edito.eu/my-processes
-<img width="782" height="601" alt="image" src="https://github.com/user-attachments/assets/7559f943-e07d-4753-9b72-687343cef1cc" />
 
+<img src="https://github.com/user-attachments/assets/7559f943-e07d-4753-9b72-687343cef1cc" />
 
+image::"https://github.com/user-attachments/assets/7559f943-e07d-4753-9b72-687343cef1cc"[alt]
 ## Copy de S3 files to local 
 The output files are stored in an S3 bucket on `minio.dive.edito.eu`.
 
