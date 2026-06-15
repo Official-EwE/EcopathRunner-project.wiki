@@ -27,6 +27,107 @@ When you have configured this, you can retrieve an Access Token and use it as a 
 ### Body of the Web API POST call
 The body that should be posted 
 
+`{
+    "metadata": {},
+    "processInputs": {
+        "io_directories": {
+            "inputDirectory": "testdata/anchovybay",
+            "outputDirectory": "testoutput/anchovybay12"
+        },
+        "runinfo": {
+            "Configuration": {
+                "ModelFile": "AnchovyBay.eiixml",
+                "EcosimScenario": 1,
+                "EcosimTimeseries": 0,
+                "EcospaceScenario": 1,
+                "SaveWithHeader": true,
+                "ExtDataConfigFile": "AnchovyBay_extdata.xml",
+                "RunYears": 50
+            },
+            "EcosimRun": {
+                "SaveContentCSV": [
+                    "biomass",
+                    "catch"
+                ],
+                "SaveAnnual": false,
+                "Changes": [
+                    {
+                        "Date": "start",
+                        "Modifications": {
+                            "ecosim.effort[3].fill": [
+                                1
+                            ]
+                        }
+                    }
+                ]
+            },
+            "EcospaceRun": {
+                "RunSpinupYears": 10,
+                "UseIBM": true,
+                "SaveFirstYear": 2005,
+                "SaveAnnual": true,
+                "SaveContentAsc": [
+                    "biomass",
+                    "catch",
+                    "effort"
+                ],
+                "SaveContentCsv": [
+                    "xyz"
+                ],
+                "Changes": [
+                    {
+                        "Date": "start",
+                        "Modifications": {
+                            "ecospace.mpa[1].map.fill": 0
+                        }
+                    },
+                    {
+                        "Date": "1-1-2025",
+                        "Modifications": {
+                            "ecospace.mpa[1].map.load": "mpa_test.asc"
+                        }
+                    }
+                ]
+            }
+        },
+        "onyxia": {
+            "friendlyName": "ewerunprocess",
+            "share": false
+        },
+        "resources": {
+            "limits": {
+                "cpu": "500m",
+                "memory": "2Gi"
+            },
+            "requests": {
+                "cpu": "100m",
+                "memory": "1Gi"
+            }
+        },
+        "s3": {
+            "accessKeyId": "VZX2VFM9FDJVSTS26TTE",
+            "secretAccessKey": "4ba3HMsgrtLOdyULN0wDsdGI+j+Z30hbSQ3IZ21N",
+            "sessionToken": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJhY2Nlc3NLZXkiOiJWWlgyVkZNOUZESlZTVFMyNlRURSIsImFjciI6IjAiLCJhbGxvd2VkLW9yaWdpbnMiOlsiKiJdLCJhdWQiOlsibWluaW8iLCJhY2NvdW50Il0sImF1dGhfdGltZSI6MTc4MTE1OTcyOCwiYXpwIjoib255eGlhLW1pbmlvIiwiZW1haWwiOiJyaWsua3JlZWZ0ZW5iZXJnQHNwaW5zb2Z0Lm5sIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsImV4cCI6MTc4MTU5NTc3MywiZmFtaWx5X25hbWUiOiJLcmVlZnRlbmJlcmciLCJnaXZlbl9uYW1lIjoiUmlrIiwiZ3JvdXBzIjpbIkVESVRPX1VTRVIiLCJzdXJpbWkiXSwiaWF0IjoxNzgxNTA5MzcyLCJpc3MiOiJodHRwczovL2F1dGguZGl2ZS5lZGl0by5ldS9hdXRoL3JlYWxtcy9kYXRhbGFiIiw etc. etc. etc."
+        }
+    }
+}`
+
+### io_directories
+Specify the `inputDirectory` and `outputDirectory`.
+
+### runinfo
+The RunInfo json file.
+
+### onyxia
+Leave this
+
+### resources
+You can specify resources. 
+
+### s3
+Specify the (temporary!!!) S3 Credentials.
+
+You can find them in https://datalab.dive.edito.eu/account in the "Connect to Storage" tab.
 
 
 ## Copy de S3 files to local 
