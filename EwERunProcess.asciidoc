@@ -127,7 +127,9 @@ Specify the `inputDirectory` and `outputDirectory`.
 The RunInfo json file.
 
 ### onyxia
-Leave this
+Leave this.
+
+The friendlyName should be the same as the data folder.
 
 ### resources
 You can specify resources. 
