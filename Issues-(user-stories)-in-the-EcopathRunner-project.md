@@ -21,6 +21,19 @@ If you add issues to the [Ecopath issue list](https://github.com/Official-EwE/Ec
 
 
 
-# View the backlog (prioritized list of non-closed issues) of the EcopathRunner project
+# View the backlog (prioritized list of non-closed issues) 
 Go to [EcopathRunner project](https://github.com/orgs/Official-EwE/projects/14/views/3)
+
+This is a prioritized list of all issues that are in focus of the EcopathRunner project. 
+
+In this list you can see what is currently being worked on. (In Progress)
+
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/d5de6718-e1e9-4e11-949a-686fbe91c1ee" />
+
+## Status
+* Backlog = Initial state. Something needs to be done, but it's not described yet
+* Ready = The issue has been described enough to start building
+* In progress = The issue is currently being built
+* Ready for test = The issue has been built and is ready to be tested
+* Done = When the test are OK, the issue can be set to "Done" and it's removed from the list
 
