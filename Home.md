@@ -10,3 +10,7 @@ With [EwERunProcess](EwERunProcess) you can run Ecopath as a Process on EDITO
 
 # Issues and project management
 [Issues in the EcopathRunner project](https://github.com/Official-EwE/EcopathRunner-project/wiki/Issues-(user-stories)-in-the-EcopathRunner-project)
+
+
+# User manual
+
