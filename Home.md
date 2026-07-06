@@ -14,3 +14,4 @@ With [EwERunProcess](EwERunProcess) you can run Ecopath as a Process on EDITO
 
 # User manual
 
+[EwERunConsole manual pdf](https://github.com/Official-EwE/Eii.Ecopath.Runner/blob/master/Eii.Ecopath.Runner.Console/~Documentation/EwERunConsole_help.pdf)
