@@ -1,7 +1,4 @@
-To execute the EwE Run API you need a client programm to call the Web API.
-
-You can use Postman for this.
-
+# Install the EwE Run Api on EDITO
 First, you have to create an EDITO Datalab account.
 
 If you then log into https://datalab.dive.edito.eu/my-services you see your username:
@@ -27,6 +24,13 @@ Click on `Return`
 # Logging
 When the service is running, logs will be produced. And they will be visible after clicking on the "EwE-Run-Api" service name.
 <img width="400" alt="image" src="https://github.com/user-attachments/assets/1e3e8336-3362-4863-9246-d6fa2bb08091" />
+
+
+# Calling the EwE Run Api
+
+To execute the EwE Run API you need a client programm to call the Web API.
+
+You can use Postman for this.
 
 
 
