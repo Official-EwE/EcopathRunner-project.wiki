@@ -38,6 +38,7 @@ Open Postman, create a `HTTP` request and enter the following address: https://u
 (change <user> with your username)
 
 The answer should be "healthy".
+
 <img width="440" alt="image" src="https://github.com/user-attachments/assets/3fb4e445-48b9-4cc5-8ace-fa68dc6d4543" />
 
 
@@ -47,9 +48,10 @@ Create a `http` request and change it from `GET` to `POST`.
 Enter the following address: https://user-rikkert-ewe-run-api.lab.dive.edito.eu/ewerun?inputFolder=Testdata/AnchovyBay&outputFolder=Testoutput/AnchovyBay
 
 
-In the `Body` tab, enter the following xml message, and press "Send":
+In the `Body` tab, enter the following JSON message, and press "Send":
 
 `{
+
     "Configuration": {
         "ModelFile": "AnchovyBay.eiixml",
         "EcosimScenario": 1,
