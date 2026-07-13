@@ -32,7 +32,54 @@ To execute the EwE Run API you need a client programm to call the Web API.
 
 You can use Postman for this.
 
+## Check if the Web api can be reached using the healthz endpoint
+Open Postman, create a `HTTP` request and enter the following address: https://user-<user>-ewe-run-api.lab.dive.edito.eu/healthz and press "Send".
+
+(change <user> with your username)
+
+The answer should be "healthy".
+<img width="440" alt="image" src="https://github.com/user-attachments/assets/3fb4e445-48b9-4cc5-8ace-fa68dc6d4543" />
 
 
+## Check the ewerun endpoint
+Create a `http` request and change it from `GET` to `POST`.
 
-https://user-rikkert-surimi-controller.lab.dive.edito.eu/
+Enter the following address: https://user-rikkert-ewe-run-api.lab.dive.edito.eu/ewerun?inputFolder=Testdata/AnchovyBay&outputFolder=Testoutput/AnchovyBay
+
+
+In the `Body` tab, enter the following xml message, and press "Send":
+
+`{
+    "Configuration": {
+        "ModelFile": "AnchovyBay.eiixml",
+        "EcosimScenario": 1,
+        "EcosimTimeseries": 0,
+        "EcospaceScenario": 1,
+        "SaveWithHeader": true,
+        "ExtDataConfigFile": "AnchovyBay_extdata.xml",
+        "RunYears": 50
+    },
+    "EcospaceRun": {
+        "RunSpinupYears": 10,
+        "UseIBM": true,
+        "SaveFirstYear": 2005,
+        "SaveAnnual": true,
+        "SaveContentAsc": [ "biomass", "catch", "effort" ],
+        "SaveContentCsv": [ "xyz" ],
+        "Changes": [
+            {
+                "Date": "start",
+                "Modifications": {
+                    "ecospace.mpa[1].map.fill": 0
+                }
+            },
+            {
+                "Date": "1-1-2025",
+                "Modifications": {
+                    "ecospace.mpa[1].map.load": "mpa_test.asc"
+                }
+            }
+        ]
+    }
+}`
+
