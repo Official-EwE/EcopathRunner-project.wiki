@@ -124,7 +124,10 @@ The body that should be posted
 Specify the `inputDirectory` and `outputDirectory`.
 
 ### runinfo
-The RunInfo json file.
+The RunInfo json payload. This structure describes what you want the process to look like. It's a series of commands that are executed in a time-line.
+This document describes all possible commands. https://github.com/Official-EwE/Eii.Ecopath.Runner/releases/latest/downloads/automation-commands.pdf
+
+And this set will be updated automatically, whenever new features come available.
 
 ### onyxia
 Leave this.
